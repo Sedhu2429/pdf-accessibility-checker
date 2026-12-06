@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        python: ["3.9", "3.12", "3.13"]
+        python: ["3.10", "3.12", "3.13"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -23,14 +23,18 @@ jobs:
       - run: pip install -e ".[render]" reportlab
       - run: python tests/test_guardrails.py
 
-  python38:
+  oldpython:
     runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.8", "3.9"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.8"
-      - run: pip install -e ".[render]" "reportlab<4.3"  # newer reportlab breaks on 3.8 (test fixture builder only)
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[render]" "reportlab<4.3"  # newer reportlab needs 3.10+ (test fixture builder only)
       - run: python tests/test_guardrails.py
 
   mcp:
