@@ -48,3 +48,5 @@ other names belong to their owners and are used only to identify standards and t
 
 ## Contributing, security, license
 [CONTRIBUTING.md](CONTRIBUTING.md) | [SECURITY.md](SECURITY.md) (report vulnerabilities privately) | [CHANGELOG.md](CHANGELOG.md) | [MIT License](LICENSE)
+
+Contact: sedhuinit@gmail.com (security reports: see SECURITY.md).

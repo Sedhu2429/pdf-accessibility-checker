@@ -4,7 +4,7 @@ This tool opens untrusted PDFs and can fetch URLs, so security reports are welco
 
 ## Reporting a vulnerability
 Please do **not** open a public issue. Use GitHub's private reporting: the repository's **Security** tab,
-**Report a vulnerability**. Include the version, how to reproduce, and impact. Do not attach confidential documents;
+**Report a vulnerability**. If that is not possible, email **sedhuinit@gmail.com** (put "pdf-accessibility-checker security" in the subject). Include the version, how to reproduce, and impact. Do not attach confidential documents;
 a minimal synthetic PDF is enough.
 
 ## In scope
