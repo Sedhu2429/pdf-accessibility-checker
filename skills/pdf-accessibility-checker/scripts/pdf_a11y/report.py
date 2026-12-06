@@ -14,16 +14,16 @@ BADGE = {"fail": "FAIL", "warn": "WARN", "pass": "PASS", "info": "INFO", "manual
 
 
 def _need(mod, pkg):
-    import deps
+    from . import deps
     m = deps.ensure(mod, pkg)
     if m is None:
         raise RuntimeError(deps.missing_message(pkg))
     return m
 
 
-def load_fixes(skill_dir: Path) -> dict:
+def load_fixes() -> dict:
     fixes, cur = {}, None
-    p = skill_dir / "references" / "checks.md"
+    p = Path(__file__).resolve().parent / "data" / "checks.md"
     if not p.exists():
         return fixes
     for line in p.read_text(encoding="utf-8").splitlines():
@@ -107,10 +107,10 @@ details{margin:10px 0}summary{cursor:pointer;font-weight:600}
 """
 
 
-def build_report(pdf_path, source, npages, results, transcript, out_path, skill_dir,
+def build_report(pdf_path, source, npages, results, transcript, out_path,
                  max_shots=30, per_check=5, screenshots=True, privacy="redact"):
-    fixes = load_fixes(Path(skill_dir))
-    import guard
+    fixes = load_fixes()
+    from . import guard
     if not screenshots:
         rend, render_note = None, "Screenshots disabled by privacy mode 'strict'. Locations are listed as text."
     else:

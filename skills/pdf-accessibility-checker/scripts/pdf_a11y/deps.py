@@ -21,10 +21,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-import guard
+from . import guard
 
 HERE = Path(__file__).resolve().parent
-VENDOR = HERE / "vendor"
+VENDOR = HERE.parent / "vendor"  # scripts/vendor when run from the skill folder
 CACHE = Path(os.environ.get("PDF_A11Y_DEPS") or Path.home() / ".cache" / "pdf-a11y-skill" / "deps")
 SPECS = {"pypdf": "pypdf>=4,<8", "pypdfium2": "pypdfium2>=4,<6", "pillow": "pillow>=10"}
 LAST_ERROR = {}

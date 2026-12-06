@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-accessibility-checker"
+version = "0.2.0"
+description = "Check PDFs for accessibility (WCAG 2.2 AA, PDF/UA-1, screen-reader simulation) from any agent: CLI, MCP server, or SKILL.md."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = ["pypdf>=4,<8"]
+
+[project.optional-dependencies]
+render = ["pypdfium2>=4,<6", "pillow>=10"]          # screenshots + colour-contrast check
+mcp = ["mcp>=1.2"]                                   # MCP server (Python 3.10+)
+all = ["pypdfium2>=4,<6", "pillow>=10", "mcp>=1.2; python_version>='3.10'"]
+
+[project.scripts]
+pdf-a11y = "pdf_a11y.cli:main"
+pdf-a11y-mcp = "pdf_a11y.mcp_server:main"
+
+[tool.setuptools]
+package-dir = {"" = "skills/pdf-accessibility-checker/scripts"}
+packages = ["pdf_a11y"]
+
+[tool.setuptools.package-data]
+pdf_a11y = ["data/*.md"]

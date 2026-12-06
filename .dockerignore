@@ -1,0 +1,5 @@
+reports/
+.git/
+tests/
+**/__pycache__/
+docs/

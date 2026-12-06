@@ -4,7 +4,8 @@
 Non-interactive, cross-platform, single dependency (pypdf, pure Python).
 
 Usage:
-    python check_pdf.py <path-or-https-url> [--json] [--max-pages N]
+    pdf-a11y <path-or-https-url> [--json | --format md] [--report out.html] [--privacy redact|strict|off]
+    (or: python -m pdf_a11y ..., or: python scripts/check_pdf.py ...)
 
 Exit codes: 0 = no failures/warnings, 1 = warnings only, 2 = failures,
             3 = file could not be read / dependency missing, 4 = timed out.
@@ -20,14 +21,10 @@ import tempfile
 import threading
 from pathlib import Path
 
-SKILL_DIR = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(Path(__file__).resolve().parent))  # needed under python -I
-
 MAX_FILE_BYTES = 200 * 1024 * 1024
 MAX_STRUCT_NODES = 200_000
 
-import deps  # noqa: E402
-import guard  # noqa: E402
+from . import deps, guard  # noqa: E402
 
 _pypdf = deps.ensure("pypdf")
 if _pypdf is None:
@@ -54,7 +51,6 @@ def resolve(obj):
 
 def fetch(source: str, args) -> tuple[Path, bool]:
     """Return (local_path, is_temp). URLs: https + public hosts only, validated per hop, size-capped."""
-    import guard
     if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*://", source):
         tmp = tempfile.NamedTemporaryFile(suffix=".pdf", delete=False)  # created 0600
         try:
@@ -441,7 +437,7 @@ def main() -> int:
         results = [r for r in results if r["id"] != "manual"]
         transcript = []
         try:
-            import sr_analysis
+            from . import sr_analysis
             sr = sr_analysis.analyze(reader, resolve(reader.trailer["/Root"]), args.max_pages)
             transcript = sr["transcript"]
             for r in results:
@@ -449,7 +445,7 @@ def main() -> int:
                     r["issues"] = sr["figure_issues"]
             results += sr["results"]
             try:
-                import contrast
+                from . import contrast
                 results += contrast.analyze(path, sr["chunks"])
             except Exception as exc:
                 results.append(result("sr_contrast", "Colour contrast (heuristic)", "info",
@@ -465,7 +461,7 @@ def main() -> int:
         except Exception:
             pass
         if args.shots_dir:
-            import report_md
+            from . import report_md
             if mode == "strict":
                 shots_note = "Screenshots disabled by --privacy strict."
             else:
@@ -473,15 +469,15 @@ def main() -> int:
             if shots_note:
                 print(f"WARNING: {shots_note}", file=sys.stderr)
         if args.format == "md" and not args.json:
-            import report_md
-            md_text = report_md.build_markdown(shown, npages, results, transcript, SKILL_DIR,
+            from . import report_md
+            md_text = report_md.build_markdown(shown, npages, results, transcript,
                                                page_boxes, shots=shots, shots_note=shots_note, privacy=mode)
         report_error = None
         if args.report:
             try:
-                import report
+                from . import report
                 args.report = report.build_report(path, shown, npages, results, transcript,
-                                                  args.report, SKILL_DIR, max_shots=args.max_shots,
+                                                  args.report, max_shots=args.max_shots,
                                                   screenshots=(mode != "strict"), privacy=mode)
                 print(f"Report written: {args.report}", file=sys.stderr)
             except Exception as exc:  # the checks succeeded; never lose them because the report failed

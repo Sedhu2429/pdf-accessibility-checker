@@ -29,10 +29,10 @@ def position(bbox, page_box):
 
 
 def write_shots(pdf_path, results, shots_dir, per_check=5, max_shots=30):
-    import guard
+    from . import guard
     """Write PNG screenshots of issues. Returns (files, note); files = [{id,page,label,path}]."""
     try:
-        import report
+        from . import report
         rend = report.Renderer(pdf_path)
     except Exception as exc:
         return [], f"Screenshots unavailable ({type(exc).__name__}: {exc})."
@@ -66,11 +66,11 @@ def write_shots(pdf_path, results, shots_dir, per_check=5, max_shots=30):
     return files, ""
 
 
-def build_markdown(source, npages, results, transcript, skill_dir, page_boxes=None,
+def build_markdown(source, npages, results, transcript, page_boxes=None,
                    per_check=5, shots=None, shots_note="", privacy="redact"):
-    from report import load_fixes  # stdlib-only import at module level
-    from guard import md_escape as esc, NOTICE
-    fixes = load_fixes(Path(skill_dir))
+    from .report import load_fixes
+    from .guard import md_escape as esc, NOTICE
+    fixes = load_fixes()
     page_boxes = page_boxes or {}
     shots = shots or []
     shot_by_idx = {(s["id"], s["index"]): s["path"] for s in shots}

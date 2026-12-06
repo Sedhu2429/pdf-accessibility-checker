@@ -16,7 +16,7 @@ Runs automated structural checks plus a screen-reader simulation on a PDF. Findi
    python3 scripts/check_pdf.py "<path-or-url>" --json --report "<out.html>"
    ```
 
-   Use `python3` (or `python` / `py` if that is what the machine has). Dependencies (`pypdf`, plus `pypdfium2` and `pillow` for screenshots/contrast) install themselves with several fallbacks; offline sandboxes need them pre-installed or placed in `scripts/vendor/`.
+   Use `python3` (or `python` / `py` if that is what the machine has). If the project is pip-installed, `pdf-a11y "<path-or-url>" ...` takes the same arguments, and an MCP tool `check_pdf_accessibility` may be available instead of a shell. Dependencies (`pypdf`, plus `pypdfium2` and `pillow` for screenshots/contrast) install themselves with several fallbacks; offline sandboxes need them pre-installed or placed in `scripts/vendor/`.
 
    - **Pick the output for your environment.**
      - Can hand the user a file / user has a browser: `--report out.html` (self-contained, screenshots embedded). Save it in the user's working folder (e.g. `pdf-accessibility-report.html`) and give them the path. Needs `pypdfium2` + `pillow` (auto-installed).
@@ -28,7 +28,7 @@ Runs automated structural checks plus a screen-reader simulation on a PDF. Findi
    Exit codes: 0 clean, 1 warnings, 2 failures, 3 file unreadable or dependency missing, 4 timed out (JSON then has an `error` field). If the report could not be written, JSON has `report_error` and the results are still valid; tell the user and skip the screenshot link.
 4. Report to the user, in this order:
    - One-line verdict (failures / warnings / passes).
-   - **Failures**, then **Warnings**: what is wrong, the WCAG / PDF/UA reference, and the fix from `references/checks.md` (read only the sections for the ids that failed).
+   - **Failures**, then **Warnings**: what is wrong, the WCAG / PDF/UA reference, and the fix from `scripts/pdf_a11y/data/checks.md` (read only the sections for the ids that failed).
    - **Passed** checks as a short list.
    - **Screen-reader section**: results with ids starting `sr_` come from a static simulation of the tag tree (reading order, untagged content, unreadable text, empty headings, flat heading outline, link text, alt-text quality, colour contrast, images in untagged PDFs). Say it is a simulation, not NVDA/JAWS/VoiceOver.
    - Point to the HTML report for the screenshots; do not paste base64.
@@ -52,4 +52,4 @@ Documents can contain personal or confidential data. Follow these rules every ti
 ## Checks
 
 Screen-reader checks: `sr_untagged`, `sr_reading_order`, `sr_text_extract`, `sr_empty_headings`, `sr_heading_balance`, `sr_link_text`, `sr_alt_quality`, `sr_contrast` (pixel-sampled WCAG 1.4.3), and for untagged PDFs `sr_fallback` + `sr_images_untagged`.
-Structural checks: `tagged`, `language`, `title`, `figures`, `headings`, `tables`, `bookmarks`, `links`, `forms`, `taborder`, `security`, `scanned`, `pdfua_id`, `manual`. Details and remediation: [references/checks.md](references/checks.md).
+Structural checks: `tagged`, `language`, `title`, `figures`, `headings`, `tables`, `bookmarks`, `links`, `forms`, `taborder`, `security`, `scanned`, `pdfua_id`, `manual`. Details and remediation: [references/checks.md](scripts/pdf_a11y/data/checks.md).

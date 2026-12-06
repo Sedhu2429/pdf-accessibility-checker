@@ -11,10 +11,10 @@ import sys
 import tempfile
 
 SKILL = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(
-    os.path.dirname(__file__), "..", ".claude", "skills", "pdf-accessibility-checker"))
+    os.path.dirname(__file__), "..", "skills", "pdf-accessibility-checker"))
 SCRIPTS = os.path.join(SKILL, "scripts")
 sys.path.insert(0, SCRIPTS)
-import guard  # noqa: E402
+from pdf_a11y import guard  # noqa: E402
 
 FAILS, PASSES = [], 0
 
@@ -257,7 +257,7 @@ check("--password warns", "visible in process lists" in p.stderr and "summary" i
 check("--password value not echoed", "s3cret-pw" not in p.stdout + p.stderr)
 
 # installs can be disabled
-code = ("import sys; sys.path.insert(0, %r); import deps; print(deps.ensure('definitely_not_installed_pkg'))" % SCRIPTS)
+code = ("import sys; sys.path.insert(0, %r); from pdf_a11y import deps; print(deps.ensure('definitely_not_installed_pkg'))" % SCRIPTS)
 p = subprocess.run([PY, "-c", code], capture_output=True, text=True, env=dict(ENV, PDF_A11Y_NO_INSTALL="1"))
 check("PDF_A11Y_NO_INSTALL blocks pip", p.stdout.strip() == "None", p.stdout + p.stderr[-200:])
 

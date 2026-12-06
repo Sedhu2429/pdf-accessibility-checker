@@ -9,7 +9,7 @@ import base64, gzip, hashlib, io, re, tarfile, textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-FILES = sorted(p for p in (ROOT / "scripts").glob("*.py")) + [ROOT / "references" / "checks.md"]
+FILES = sorted(p for p in (ROOT / "scripts").rglob("*") if p.is_file() and "__pycache__" not in p.parts and p.suffix in (".py", ".md"))
 BEGIN, END = "-----BEGIN PDFA11Y PAYLOAD-----", "-----END PDFA11Y PAYLOAD-----"
 
 buf = io.BytesIO()
@@ -26,7 +26,7 @@ b64 = "\n".join(textwrap.wrap(base64.b64encode(payload).decode(), 100))
 src = (ROOT / "SKILL.md").read_text(encoding="utf-8").replace("\r\n", "\n")
 front, body = re.match(r"(---\n.*?\n---\n)(.*)", src, re.S).groups()
 body = body.replace("python3 scripts/check_pdf.py", "python3 <DIR>/scripts/check_pdf.py")
-body = body.replace("`references/checks.md`", "`<DIR>/references/checks.md`").replace("(references/checks.md)", "(<DIR>/references/checks.md)")
+body = body.replace("`scripts/pdf_a11y/data/checks.md`", "`<DIR>/scripts/pdf_a11y/data/checks.md`").replace("(scripts/pdf_a11y/data/checks.md)", "(<DIR>/scripts/pdf_a11y/data/checks.md)")
 body = body.replace("Run the checker from this skill's directory", "Run the checker")
 
 SETUP = f'''

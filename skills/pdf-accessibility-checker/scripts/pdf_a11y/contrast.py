@@ -46,7 +46,7 @@ def _merge_lines(items):
 
 
 def analyze(pdf_path, chunks, issue_cap=60, budget_s=90):
-    import deps
+    from . import deps
     pdfium = deps.ensure("pypdfium2")
     if pdfium is None or deps.ensure("PIL", "pillow") is None:
         raise RuntimeError(deps.missing_message("pypdfium2 / pillow"))
