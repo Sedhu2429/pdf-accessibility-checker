@@ -1,0 +1,8 @@
+# generated reports and screenshots contain document content: never commit them
+reports/
+shots/
+pdf-accessibility-report*.html
+pdf-accessibility-report*.md
+issue-*.png
+__pycache__/
+*.pyc
