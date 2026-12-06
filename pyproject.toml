@@ -8,12 +8,26 @@ version = "0.2.0"
 description = "Check PDFs for accessibility (WCAG 2.2 AA, PDF/UA-1, screen-reader simulation) from any agent: CLI, MCP server, or SKILL.md."
 readme = "README.md"
 requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [{name = "Sedhu2429"}]
+keywords = ["pdf", "accessibility", "wcag", "pdf-ua", "a11y", "screen-reader", "mcp", "agent-skill"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Software Development :: Quality Assurance",
+]
 dependencies = ["pypdf>=4,<8"]
 
 [project.optional-dependencies]
 render = ["pypdfium2>=4,<6", "pillow>=10"]          # screenshots + colour-contrast check
 mcp = ["mcp>=1.2"]                                   # MCP server (Python 3.10+)
 all = ["pypdfium2>=4,<6", "pillow>=10", "mcp>=1.2; python_version>='3.10'"]
+
+[project.urls]
+Homepage = "https://github.com/Sedhu2429/pdf-accessibility-checker-"
+Issues = "https://github.com/Sedhu2429/pdf-accessibility-checker-/issues"
 
 [project.scripts]
 pdf-a11y = "pdf_a11y.cli:main"

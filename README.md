@@ -1,5 +1,7 @@
 # PDF Accessibility Checker (agent skill)
 
+[![CI](https://github.com/Sedhu2429/pdf-accessibility-checker-/actions/workflows/ci.yml/badge.svg)](https://github.com/Sedhu2429/pdf-accessibility-checker-/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Checks a PDF against WCAG 2.2 AA and PDF/UA-1, simulates a screen reader, and reports each issue with its
 location, the standards it breaks and how to fix it. Works as an agent skill and as a plain Python CLI.
 
@@ -35,3 +37,14 @@ Acrobat's checker or a real screen reader (NVDA, JAWS, VoiceOver).
 `python tests/test_guardrails.py`  (needs `pypdf`, `reportlab`); `python tests/test_mcp.py` (needs `mcp`, Python 3.10+)
 
 After changing the skill, regenerate: `python skills/pdf-accessibility-checker/build_single_file.py` and `python tools/build_adapters.py`
+
+## Status and disclaimer
+Tested with Claude Code, the CLI, the MCP server (official MCP Python client, SDK 1.x and 2.x), Docker and Python 3.8-3.12.
+Setup snippets for other agents follow their public docs and are not yet verified in those clients; please report problems.
+
+This tool gives automated, heuristic results. It is **not** a certification, a legal opinion or a substitute for manual
+testing, and a clean run does not make a PDF WCAG or PDF/UA compliant. WCAG, PDF/UA, Acrobat, NVDA, JAWS, VoiceOver, PAC and
+other names belong to their owners and are used only to identify standards and tools; this project is not affiliated with them.
+
+## Contributing, security, license
+[CONTRIBUTING.md](CONTRIBUTING.md) | [SECURITY.md](SECURITY.md) (report vulnerabilities privately) | [CHANGELOG.md](CHANGELOG.md) | [MIT License](LICENSE)
