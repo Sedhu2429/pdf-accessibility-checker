@@ -261,5 +261,12 @@ code = ("import sys; sys.path.insert(0, %r); from pdf_a11y import deps; print(de
 p = subprocess.run([PY, "-c", code], capture_output=True, text=True, env=dict(ENV, PDF_A11Y_NO_INSTALL="1"))
 check("PDF_A11Y_NO_INSTALL blocks pip", p.stdout.strip() == "None", p.stdout + p.stderr[-200:])
 
+# the committed eval fixture still produces the failures its graders expect
+EVAL_PDF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "evals", "check-faulty-pdf", "files", "faulty.pdf")
+if os.path.exists(EVAL_PDF):
+    got = {r["id"]: r["status"] for r in json.loads(run(EVAL_PDF, "--json").stdout)["results"]}
+    check("eval fixture: expected failures", all(got.get(i) == "fail" for i in ("tagged", "language", "title", "sr_contrast")), got)
+    check("eval fixture: link warning", got.get("links") == "warn", got)
+
 print(f"\n{PASSES} passed, {len(FAILS)} failed")
 sys.exit(1 if FAILS else 0)

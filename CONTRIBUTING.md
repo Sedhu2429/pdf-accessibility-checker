@@ -12,6 +12,8 @@ python tests/test_mcp.py                 # MCP server end to end
 python tools/check_generated.py          # generated files are in sync
 ```
 
+Eval cases for the skill live in `evals/` (prompt, synthetic input PDF, LLM graders). Rebuild the PDF with `python tools/make_eval_pdf.py`.
+
 ## Generated files
 - `AGENTS.md`, `GEMINI.md`, `CONVENTIONS.md`, `.github/copilot-instructions.md`, `.cursor/rules/`, `.clinerules/`:
   edit `tools/build_adapters.py`, then `python tools/build_adapters.py`.
