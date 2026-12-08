@@ -15,7 +15,7 @@ Docker/Linux. Config paths for other clients below follow their public docs and 
 
 ## 1. CLI (any agent with a shell)
 ```
-pip install "pdf-accessibility-checker[all] @ git+https://github.com/Sedhu2429/pdf-accessibility-checker-.git"
+pip install "pdf-accessibility-checker[all] @ git+https://github.com/Sedhu2429/pdf-accessibility-checker.git"
 pdf-a11y report.pdf --format md                 # Markdown to stdout
 pdf-a11y report.pdf --json --report out.html    # JSON + HTML report with screenshots
 pdf-a11y report.pdf --format md --shots-dir shots   # PNG screenshots of issues

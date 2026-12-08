@@ -26,8 +26,8 @@ mcp = ["mcp>=1.2"]                                   # MCP server (Python 3.10+)
 all = ["pypdfium2>=4,<6", "pillow>=10", "mcp>=1.2; python_version>='3.10'"]
 
 [project.urls]
-Homepage = "https://github.com/Sedhu2429/pdf-accessibility-checker-"
-Issues = "https://github.com/Sedhu2429/pdf-accessibility-checker-/issues"
+Homepage = "https://github.com/Sedhu2429/pdf-accessibility-checker"
+Issues = "https://github.com/Sedhu2429/pdf-accessibility-checker/issues"
 
 [project.scripts]
 pdf-a11y = "pdf_a11y.cli:main"

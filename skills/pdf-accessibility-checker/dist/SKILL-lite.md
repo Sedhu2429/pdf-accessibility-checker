@@ -9,14 +9,14 @@ Runs automated structural checks plus a screen-reader simulation on a PDF. Findi
 
 ## Setup (once per session): download the checker
 
-The code is not in this file. This command downloads it from `github.com/Sedhu2429/pdf-accessibility-checker-` at a fixed commit,
+The code is not in this file. This command downloads it from `github.com/Sedhu2429/pdf-accessibility-checker` at a fixed commit,
 checks its SHA-256, and prints the directory it unpacked to, called `<DIR>` below. This download and the
 package installs are the only network calls setup needs; nothing about the user's PDF is sent.
 
 ```
 python3 - <<'PY'
 import hashlib, io, os, tempfile, urllib.request, zipfile
-url = "https://codeload.github.com/Sedhu2429/pdf-accessibility-checker-/zip/94d3f8c9db03676a81027e1e575812f90f11791f"
+url = "https://codeload.github.com/Sedhu2429/pdf-accessibility-checker/zip/94d3f8c9db03676a81027e1e575812f90f11791f"
 z = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(url, timeout=60).read()))
 files = {}
 for n in z.namelist():
