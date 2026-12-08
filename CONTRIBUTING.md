@@ -19,6 +19,8 @@ Eval cases for the skill live in `evals/` (prompt, synthetic input PDF, LLM grad
   edit `tools/build_adapters.py`, then `python tools/build_adapters.py`.
 - `skills/pdf-accessibility-checker/dist/SKILL.md`: edit the skill, then
   `python skills/pdf-accessibility-checker/build_single_file.py`.
+- `skills/pdf-accessibility-checker/dist/SKILL-lite.md`: commit and push the script change first, then
+  `python skills/pdf-accessibility-checker/build_lite.py` and commit the result.
 
 ## Guardrails are part of the API
 Please do not weaken defaults: privacy `redact`, https-only public URLs, owner-only outputs, no overwrite of foreign

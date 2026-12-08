@@ -268,5 +268,11 @@ if os.path.exists(EVAL_PDF):
     check("eval fixture: expected failures", all(got.get(i) == "fail" for i in ("tagged", "language", "title", "sr_contrast")), got)
     check("eval fixture: link warning", got.get("links") == "warn", got)
 
+# the lite skill file stays under the size limit and pins a full commit and checksum
+with open(os.path.join(SKILL, "dist", "SKILL-lite.md"), encoding="utf-8") as f:
+    lite = f.read()
+check("lite skill under 30000 characters", len(lite) < 30000, len(lite))
+check("lite skill pins commit and checksum", "/zip/" in lite and 'h.hexdigest() == "' in lite)
+
 print(f"\n{PASSES} passed, {len(FAILS)} failed")
 sys.exit(1 if FAILS else 0)

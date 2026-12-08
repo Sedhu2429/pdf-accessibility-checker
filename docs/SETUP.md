@@ -53,6 +53,10 @@ Copy `skills/pdf-accessibility-checker/` into your agent's skills folder (Claude
 `~/.claude/skills/`; for other agents see their docs). If your agent accepts only one `SKILL.md`, use
 `skills/pdf-accessibility-checker/dist/SKILL.md` (self-contained, about 15-20k tokens when loaded; follow its Setup section).
 
+If the agent limits the file size (for example to 30,000 characters) and can reach github.com, use
+`skills/pdf-accessibility-checker/dist/SKILL-lite.md` instead (under 10,000 characters; it downloads the checker
+at a pinned commit and verifies its SHA-256).
+
 ## 4. Instruction files
 Generated from one template by `python tools/build_adapters.py`: `AGENTS.md` (Codex, Cursor, Copilot, Zed, Jules and others
 that read it), `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/pdf-accessibility.mdc`,
